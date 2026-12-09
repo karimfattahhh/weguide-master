@@ -1,0 +1,130 @@
+/* Changes for the master presentation (2026-12-09). Loaded after deck.css. */
+/* One type system across the master presentation: Bricolage Grotesque Bold for headings (as in the other two decks
+   and on weguideworld.com), Inter for everything else. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(../assets/fonts/BricolageGrotesque-Bold.ttf) format("truetype"); font-weight: 700; font-display: block; }
+:root { --display: "Bricolage Grotesque", Inter, Arial, sans-serif; }
+h1, h2, .brand-slogan, .of-tot b, .of-n b { font-family: var(--display) !important; font-weight: 700 !important; letter-spacing: -0.035em !important; }
+h1, h2 { line-height: 1 !important; }
+.brand-slogan { letter-spacing: -0.04em !important; }
+
+/* the master draws the only menu, counter and progress line */
+.in-master #top, .in-master #bottom, .in-master #progress, .in-master #notes, .in-master #menu, .in-master #hint { display: none !important; }
+
+/* Aunt Rania in the family group: a solid card with a hairline, no blur or see-through */
+.aunt { position: absolute; left: 7vw; top: calc(21vh + clamp(170px, 15vw, 250px)); width: min(30vw, 420px); display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 20px; background: #fff; border: 1px solid #E4DEF7; box-shadow: 0 1px 2px rgba(40,20,90,.08);
+  opacity: 0; transform: translateY(-18px) scale(.96); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.aunt.on { opacity: 1; transform: none; animation: auntBuzz .5s .45s 2; }
+@keyframes auntBuzz { 0%, 100% { translate: 0 0; } 20% { translate: -5px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 3px 0; } }
+.aunt-app { width: 40px; height: 40px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--violet); }
+.aunt-app svg { width: 21px; height: 21px; fill: #fff; }
+.aunt-txt { flex: 1; min-width: 0; }
+.aunt-top { display: flex; justify-content: space-between; align-items: baseline; font: 650 15px/1.2 var(--font); color: var(--ink); }
+.aunt-top span { font: 500 12.5px var(--font); color: var(--muted); }
+.aunt p { margin: 4px 0 0; font: 400 16px/1.35 var(--font); color: var(--ink-2); }
+.aunt p b { font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .aunt.on { animation: none; } }
+
+/* Brand: WeGuide World in stronger color for projectors. The world shows at full strength; only a soft light
+   sits right behind the words so they stay readable. */
+.layer[data-scene="brand"]::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse 46% 40% at 50% 50%, rgba(255,255,255,.86) 0%, rgba(255,255,255,.62) 55%, rgba(255,255,255,0) 100%); }
+.brand-slogan { color: #15121F; }
+.brand-sub { color: #3E3A52; }
+.brand-promise { max-width: 900px; }
+.brand-promise p { color: #1F1B2E; font-weight: 500; }
+.brand-promise .bw-kick { margin: 0 0 10px; font: 700 15px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+#backdrop[data-scene="brand"] .bd-sky, #backdrop[data-scene="city"] .bd-sky { background: linear-gradient(180deg, #9EC3EC 0%, #C7DBF1 45%, #E3ECF7 100%); }
+
+/* Mission: the copy in one clear column, the real app recording large and sharp, no white wash over the scene */
+.layer[data-scene="g10-mission"]::before { background: none !important; backdrop-filter: none !important; }
+.layer[data-scene="g10-mission"] .abs { padding: 28px 30px 26px; border-radius: 24px; background: #fff; border: 1px solid #E4DEF7; }
+.layer[data-scene="g10-mission"] .mi-card { margin-top: 20px; padding: 4px 0 0; border: 0; border-radius: 0; border-top: 1px solid #EEEAF8; }
+.layer[data-scene="g10-mission"] .abs { width: min(34vw, 540px) !important; top: 14vh !important; }
+.mi-h { font-size: clamp(40px, 4.2vw, 68px); letter-spacing: -0.035em; line-height: 1.02; font-weight: 650; margin: 8px 0 0; }
+.mi-card { margin-top: 28px; padding: 22px 24px; background: #fff; backdrop-filter: none; border: 1px solid #E4DEF7; box-shadow: none; border-radius: 20px; }
+.mi-card .lbl { font-size: 12px; letter-spacing: .1em; }
+.mi-card .report .row { padding: 12px 0; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.4; border-top: 1px solid #EEEAF8; }
+.mi-card .report .row:first-child { border-top: 0; }
+.mi-card .report .row .k { min-width: 128px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.layer[data-scene="g10-mission"] .device { padding: 10px; border-radius: 30px; background: #110E22; box-shadow: 0 2px 6px rgba(20,10,60,.18); }
+.layer[data-scene="g10-mission"] .device video { border-radius: 22px; }
+.layer[data-scene="g10-mission"] .device figcaption { bottom: -36px; font-size: 14px; color: #3E3A52; }
+
+/* Counselor: no white haze at the edges. The copy and the counselor view sit on solid cards; the room shows in between. */
+.layer[data-scene="counselor"]::before { background: none; }
+.cw-copy { padding: 26px 28px 28px; border-radius: 22px; background: #fff; border: 1px solid #E4DEF7; }
+.cw-copy h2 { font-size: clamp(36px, 3.6vw, 58px); }
+.beats li { font-size: 16px; }
+.cview { background: #fff; box-shadow: 0 1px 2px rgba(40,20,120,.08); }
+
+/* Text sizes brought in line with the other two decks: on a 1440 px screen body copy reads at 17–19 px and small
+   labels at 13 px or more (they scale with the screen; 1vw = 14.4 px at 1440). Sized for a projector. */
+.kicker { font-size: clamp(13px, 1vw, 17px); }
+.tag { font-size: clamp(11.5px, .86vw, 14px); }
+.cstep { font-size: clamp(16px, 1.25vw, 21px); }
+.cstep i { width: 30px; height: 30px; font-size: 13px; }
+.cpin b { font-size: clamp(14px, 1.08vw, 18px); }
+.cpin.on { width: clamp(250px, 19vw, 320px); }
+.cpin.on b { font-size: clamp(16px, 1.2vw, 20px); }
+.cpin span { font-size: clamp(14px, 1.05vw, 17px); }
+.cpin em { font-size: clamp(12.5px, .92vw, 15px); }
+.city-foot { font-size: clamp(14.5px, 1.08vw, 18px); }
+.fact { font-size: clamp(16px, 1.2vw, 20px); }
+.footnote { font-size: clamp(14.5px, 1.05vw, 17px); }
+.nameplate { font-size: clamp(14px, 1vw, 17px); }
+.bubble { font-size: clamp(18px, 1.38vw, 23px); max-width: clamp(260px, 20vw, 330px); }
+.bubble b { font-size: clamp(12px, .92vw, 15px); }
+.aunt { width: min(32vw, 480px); }
+.aunt-top { font-size: clamp(15px, 1.12vw, 18px); }
+.aunt-top span { font-size: clamp(12.5px, .92vw, 15px); }
+.aunt p { font-size: clamp(16.5px, 1.25vw, 21px); }
+.mi-card .lbl, .mi-card .report .row .k { font-size: clamp(12.5px, .95vw, 15px); }
+.layer[data-scene="g10-mission"] .chip { font-size: clamp(12.5px, .95vw, 15px); padding: 8px 12px; }
+.layer[data-scene="g10-mission"] .device figcaption { font-size: clamp(14px, 1.02vw, 17px); }
+.beats li { font-size: clamp(16px, 1.2vw, 20px); }
+.cview { width: min(34vw, 520px); }
+.cv-top b { font-size: clamp(16px, 1.2vw, 20px); }
+.cv-top em, .cv-assign em { font-size: clamp(13px, .95vw, 16px); }
+.cv-sec .lbl { font-size: clamp(12px, .88vw, 14px); }
+.cv-row { grid-template-columns: clamp(120px, 9.4vw, 160px) 1fr; font-size: clamp(14.5px, 1.1vw, 18px); }
+.cv-sec.note p { font-size: clamp(14.5px, 1.1vw, 18px); }
+.cv-assign b { font-size: clamp(15px, 1.12vw, 18px); }
+.layer[data-scene="counselor"] .chip { font-size: clamp(12.5px, .92vw, 15px); }
+.me-col p { font-size: clamp(15.5px, 1.18vw, 19px); max-width: 340px; }
+.me-col b { font-size: clamp(18px, 1.42vw, 23px); }
+.me-b .sp b, .me-b b { font-size: clamp(17px, 1.3vw, 21px); }
+.me-b .sp p, .me-b p:not(.kicker) { font-size: clamp(15px, 1.12vw, 18px); }
+.of-card .lbl, .of-dec .lbl, .od-form label { font-size: clamp(12px, .88vw, 14px); }
+.of-rows span, .of-rows b { font-size: clamp(14.5px, 1.06vw, 17px); }
+.of-tot > span, #per { font-size: clamp(13.5px, 1vw, 16px); }
+.of-inc li { font-size: clamp(14.5px, 1.06vw, 17px); }
+.of-note { font-size: clamp(13px, .92vw, 15px); }
+.od b { font-size: clamp(15.5px, 1.15vw, 18px); }
+.od em { font-size: clamp(13px, .95vw, 15.5px); }
+
+/* City: no white wash over the town. The words sit on one solid card; the whole town shows in full color. */
+.layer[data-scene="city"]::before { background: none !important; backdrop-filter: none !important; }
+.city-copy { padding: 26px 28px 24px; border-radius: 22px; background: #fff; border: 1px solid #E4DEF7; width: min(31vw, 470px); }
+.city-copy .kicker { color: var(--violet-ink); }
+.cstep { background: #F5F2FF; }
+.cstep.on { background: var(--violet); color: #fff; border-color: var(--violet); box-shadow: none; }
+.cstep.on i { background: #fff; color: var(--violet); }
+.cpin { background: #fff; border-color: #CFC4FF; }
+.city-foot { left: 7vw; bottom: 64px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #E4DEF7; color: var(--ink-2); }
+.city-copy { position: absolute; z-index: 3; }
+.layer[data-scene="g10-mission"] .abs { width: min(38vw, 590px) !important; }
+
+/* Universe of Majors (interactive, with the real app recording): bigger, clearer recording; text sized like the rest */
+.free-copy { width: min(34vw, 520px); }
+.free-copy .lead { font-size: clamp(17px, 1.3vw, 22px); color: #DDD8F7; }
+.free-copy .card { background: #fff; backdrop-filter: none; border: 1px solid #E4DEF7; }
+.free-tip p, .free-saved .fs-also { font-size: clamp(15px, 1.12vw, 18px); line-height: 1.45; color: var(--ink-2); }
+.free-saved h3 { margin: 6px 0 0; font-size: clamp(19px, 1.45vw, 24px); line-height: 1.2; }
+.free-saved .fs-also { margin: 8px 0 12px; }
+.free-copy .lbl { font-size: clamp(12px, .88vw, 14px); }
+.free-device { right: 5vw; bottom: 104px; width: clamp(250px, 19.5vw, 330px); padding: 10px; border-radius: 30px; background: #110E22; box-shadow: 0 0 0 1px rgba(201,184,255,.35); }
+.free-device video { border-radius: 22px; }
+.free-device figcaption { bottom: -34px; font-size: clamp(13.5px, 1vw, 16px); color: #DDD8F7; }
+.ulabel { font-size: clamp(12.5px, .92vw, 15px); }
+.free-device { right: 2.5vw; bottom: 92px; }

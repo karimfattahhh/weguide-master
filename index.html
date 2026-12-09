@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeGuide · School leadership presentation</title>
+<link rel="stylesheet" href="master.css">
+</head>
+<body>
+  <!-- One presentation, three decks: each plays in its own frame and the master fades between them.
+       a/ = the 12-slide deck (problem, promise, new slides, Maya's question, the real screens, who gains)
+       j/ = WeGuide World (brand, the City, Maya at home, the mission, her counselor, the method, the offer, the close)
+       b/ = two slides from the 24-slide briefing (her reflection, what would justify a second cohort)
+       The order of every click is the BEATS list in master.js. -->
+  <div id="frames">
+    <iframe id="f-a" title="Presentation part" allow="fullscreen"></iframe>
+    <iframe id="f-j" title="WeGuide World" allow="fullscreen"></iframe>
+    <iframe id="f-b" title="Presentation part" allow="fullscreen"></iframe>
+  </div>
+  <div id="loading"><img src="j/assets/brand/weguide.svg" alt="weguide."><p>Preparing the presentation…</p><i><b></b></i></div>
+  <div id="bar"><i></i></div>
+  <button id="menu-btn" type="button" aria-label="Headings (M)" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="menu" hidden aria-label="Headings"><b>Headings</b><ol></ol></nav>
+  <script src="master.js"></script>
+</body>
+</html>
